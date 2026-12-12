@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b231e">
+  <meta name="description" content="Module 20 behandelt pneumatiek, componenten en elektropneumatische sturing, met oefeningen uit de Festo-oefenbundel.">
+  <title>Module 20 · Pneumatiek &amp; elektro-pneumatica | TSmartLabs</title>
+  <link rel="preload" href="lesson.css?v=githubfix2026z" as="style">
+  <link rel="stylesheet" href="lesson.css?v=githubfix2026z">
+  <link rel="stylesheet" href="pneumatica.css?v=m20-pdf-course-v16">
+</head>
+<body class="m20-body">
+  <div class="shell m20-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Module navigatie">
+      <a class="brand" href="index.html" aria-label="Terug naar TSmartLabs">
+        <img src="assets/logo.png" alt="TSM-logo">
+        <span>TSmartLabs.<small>BY TSM</small></span>
+      </a>
+      <a href="index.html" class="back"><span>←</span> Terug naar dashboard</a>
+      <div class="side-label">MODULE 20 <span>LEERPAD</span></div>
+      <div class="side-heading">Pneumatiek<br>&amp; sturing<span>.</span></div>
+      <div class="side-progress" aria-label="Jouw voortgang">
+        <div><span>JOUW VOORTGANG</span><b id="sideCount">0 / 8</b></div>
+        <div class="progress-bar"><i id="sideBar"></i></div>
+      </div>
+      <nav id="lessonNav" aria-label="Cursusdelen en leerstappen van Module 20"></nav>
+      <div class="side-footer">
+        <div class="footer-icon"><svg aria-hidden="true"><use href="#m20-bolt"/></svg></div>
+        <div><b>Brongetrouw leren.</b><span>Van figuur naar schema.</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu" id="menuBtn" aria-label="Menu openen" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m20-menu"/></svg>
+        </button>
+        <div class="bread"><a href="index.html">MIJN MODULES</a><span>/</span><b>PNEUMATIEK</b></div>
+        <div class="topright"><span class="dot"></span> 5DE SECUNDAIR <span class="topsep">|</span> TECHNIEK</div>
+      </header>
+
+      <div class="lesson-wrap m20-wrap">
+        <div class="lesson-top m20-top">
+          <div>
+            <div class="eyebrow"><span></span> MODULE 20 / PNEUMATIEK &amp; ELEKTRO-PNEUMATICA</div>
+            <h1>Van perslucht <span>tot schema.</span></h1>
+            <p>Van pneumatische basiscomponenten tot elektropneumatische sturing, met een praktische Festo-oefenbundel voor schema’s en uitleg.</p>
+          </div>
+          <div class="lesson-badge">4 ONDERDELEN <span>·</span> 8 LEERSTAPPEN</div>
+        </div>
+
+        <div class="m20-intro-strip" aria-label="De vier onderdelen van Module 20">
+          <div class="m20-intro-part"><span class="m20-intro-index">01</span><div><b>Inleiding</b><small>PDF pp. 3–10</small></div></div>
+          <div class="m20-intro-part"><span class="m20-intro-index">02</span><div><b>Componenten</b><small>PDF pp. 11–52</small></div></div>
+          <div class="m20-intro-part"><span class="m20-intro-index">03</span><div><b>Elektro-pneumatiek</b><small>PDF pp. 54–67</small></div></div>
+          <div class="m20-intro-part"><span class="m20-intro-index">04</span><div><b>Het schema</b><small>Festo PDF · 66 pagina’s</small></div></div>
+        </div>
+
+        <div class="lesson-layout">
+          <section class="content" aria-live="polite">
+            <div id="lessonContent"></div>
+            <div class="lesson-bottom m20-bottom">
+              <button id="prev" class="btn secondary" type="button">← Vorige stap</button>
+              <span id="chapterCount" class="m20-bottom-count" aria-live="polite">STAP 1 / 8</span>
+              <button id="next" class="btn primary" type="button">Volgende stap →</button>
+            </div>
+          </section>
+
+          <aside class="right m20-right" aria-label="Bron en voortgang">
+            <div class="right-card">
+              <div class="right-head">JOUW LEERPAD <span>8</span></div>
+              <div class="right-title">Cursus in vier delen.</div>
+              <p>Vink een leerstap af wanneer je de kern begrijpt. Je voortgang blijft op dit toestel bewaard.</p>
+              <div class="right-progress"><b id="rightCount">0%</b><span>VAN 8 LEERSTAPPEN<br>AFGEROND</span></div>
+              <div class="progress-bar light"><i id="rightBar"></i></div>
+            </div>
+            <div class="m20-legend-card">
+              <div class="m20-aside-title">BRONNEN</div>
+              <div class="m20-reference-row"><b>01 · Inleiding</b><small>PDF pp. 3–10</small></div>
+              <div class="m20-reference-row"><b>02 · Componenten</b><small>PDF pp. 11–52</small></div>
+              <div class="m20-reference-row"><b>03 · Elektro-pneumatiek</b><small>PDF pp. 54–67</small></div>
+              <div class="m20-reference-row"><b>04 · Festo-oefeningen</b><small>Festo PDF · 66 pagina’s</small></div>
+              <p>De lessen 01–07 gebruiken figuren uit <em>Pneumatiek-Basis</em>; stap 08 opent de Festo-oefenbundel.</p>
+            </div>
+            <div class="m20-safety-card"><b>Veilig werken</b><p>Volg de leerkracht en de machine-instructies. Schakel de voeding uit vóór je bedrading wijzigt en ontlucht vóór je slangen losmaakt.</p></div>
+          </aside>
+        </div>
+
+        <footer class="m20-footer">TSmartLabs <span>●</span> PNEUMATIEK-BASIS · PDF PP. 3–67 · FESTO-OEFENBUNDEL <a href="index.html">NAAR DASHBOARD ↑</a></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="m20-reader" id="m20PdfReader" aria-hidden="true" hidden>
+    <div class="m20-reader-backdrop" data-reader-close aria-hidden="true"></div>
+    <section class="m20-reader-dialog" role="dialog" aria-modal="true" aria-labelledby="m20ReaderTitle" aria-describedby="m20ReaderDescription" tabindex="-1">
+      <header class="m20-reader-header">
+        <div class="m20-reader-heading">
+          <span class="m20-reader-eyebrow">AANVULLEND LEZEN</span>
+          <h2 id="m20ReaderTitle">PDF-leespaneel</h2>
+          <p id="m20ReaderDescription">Kies OF, EN of FESTO om de aanvullende pagina’s in M20 te lezen.</p>
+        </div>
+        <div class="m20-reader-controls">
+          <div class="m20-reader-tabs" id="m20ReaderTabs" role="tablist" aria-label="PDF’s in Module 20">
+            <button class="m20-reader-tab" id="m20ReaderTabOf" type="button" role="tab" aria-selected="false" aria-controls="m20ReaderPages" tabindex="-1" data-reader-tab="of">OF</button>
+            <button class="m20-reader-tab" id="m20ReaderTabEn" type="button" role="tab" aria-selected="false" aria-controls="m20ReaderPages" tabindex="-1" data-reader-tab="en">EN</button>
+            <button class="m20-reader-tab" id="m20ReaderTabFesto" type="button" role="tab" aria-selected="false" aria-controls="m20ReaderPages" tabindex="-1" data-reader-tab="festo">FESTO</button>
+          </div>
+          <button class="m20-reader-close" id="m20ReaderClose" type="button" data-reader-close aria-label="Sluit het leespaneel">×</button>
+        </div>
+      </header>
+      <div class="m20-reader-toolbar">
+        <span id="m20ReaderDocLabel">Kies een PDF om te lezen</span>
+        <a id="m20ReaderDownload" href="#" download>Download originele PDF</a>
+      </div>
+      <div class="m20-reader-pages" id="m20ReaderPages" role="tabpanel" aria-label="PDF-pagina’s" tabindex="0"></div>
+    </section>
+  </div>
+
+  <div class="m20-toast" id="m20Toast" role="status" aria-live="polite"></div>
+  <svg class="m20-icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="m20-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="m20-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="m20-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <script defer src="pneumatica.js?v=m20-pdf-course-v29"></script>
+</body>
+</html>

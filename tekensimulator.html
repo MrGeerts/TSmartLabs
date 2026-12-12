@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101311">
+  <title>Module 25 · Tekensimulator | TSmartLabs</title>
+  <link rel="stylesheet" href="tekensimulator.css?v=m25-sim-v5">
+</head>
+<body>
+  <div class="sim-app" id="simApp">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Terug naar TSmartLabs-dashboard">
+        <span class="brand-mark">TS</span><span class="brand-copy"><b>TSmartLabs</b><small>MODULE 25</small></span>
+      </a>
+      <div class="toolbar" role="toolbar" aria-label="Simulatorwerkbalk">
+        <button id="menuButton" class="tool-button" type="button" aria-expanded="false" title="Projectmenu"><span class="tool-icon">☰</span><span class="tool-text">MENU</span></button>
+        <button id="libraryButton" class="tool-button active" type="button" aria-expanded="true" title="Componentenbibliotheek"><span class="tool-icon">▦</span><span class="tool-text">BIBLIOTHEEK</span></button>
+        <button id="playButton" class="tool-button play-button" type="button" title="Start simulatie"><span class="tool-icon">▶</span><span class="tool-text">START</span></button>
+        <div class="toolbar-spacer"></div>
+        <button id="moreButton" class="tool-button" type="button" aria-expanded="false" title="Meer acties"><span class="tool-icon">•••</span><span class="tool-text">MEER</span></button>
+        <button id="undoButton" class="tool-button icon-only" type="button" title="Ongedaan maken (Ctrl+Z)" disabled><span class="tool-icon">↶</span></button>
+        <button id="redoButton" class="tool-button icon-only" type="button" title="Opnieuw (Ctrl+Y)" disabled><span class="tool-icon">↷</span></button>
+      </div>
+      <button id="mobileLibraryButton" class="mobile-library-button" type="button" aria-label="Componenten openen">▦</button>
+    </header>
+
+    <main class="workspace">
+      <aside class="library-panel" id="libraryPanel" aria-label="Componentenbibliotheek">
+        <div class="library-head">
+          <div><span class="eyebrow">COMPONENTEN</span><h1>Bibliotheek</h1></div>
+          <button id="closeLibrary" class="close-button" type="button" aria-label="Bibliotheek sluiten">×</button>
+        </div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="librarySearch" type="search" placeholder="Zoek component" autocomplete="off"></label>
+        <div class="category-list" id="categoryList" role="listbox" aria-label="Componentcategorieën"></div>
+        <div class="library-results-head"><span id="categoryTitle">Alle componenten</span><span id="libraryCount"></span></div>
+        <div class="symbol-grid" id="symbolGrid"></div>
+        <div class="library-foot"><span class="keycap">Klik</span> kies een symbool, klik daarna op het raster om te plaatsen.</div>
+      </aside>
+
+      <section class="canvas-stage" aria-label="Tekenwerkblad">
+        <div class="canvas-head">
+          <div class="project-heading">
+            <span class="project-dot"></span>
+            <input id="projectName" type="text" value="Nieuw schema" aria-label="Projectnaam" maxlength="60">
+            <span id="projectDirty" class="dirty-dot" title="Niet opgeslagen"></span>
+          </div>
+          <div class="canvas-actions">
+            <span id="simulationStatus" class="simulation-status">TEKENMODUS</span>
+            <button id="fitButton" class="small-action" type="button" title="Alles passend maken">Passend</button>
+            <button id="zoomOut" class="zoom-button" type="button" aria-label="Uitzoomen">−</button>
+            <span id="zoomLabel" class="zoom-label">100%</span>
+            <button id="zoomIn" class="zoom-button" type="button" aria-label="Inzoomen">+</button>
+          </div>
+        </div>
+        <div id="canvasViewport" class="canvas-viewport">
+          <svg id="diagram" viewBox="0 0 1600 1000" role="application" aria-label="Elektrisch schema op tekenraster">
+            <defs>
+              <pattern id="minorGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                <path d="M25 0H0V25" class="grid-line" fill="none"/>
+              </pattern>
+              <pattern id="majorGrid" width="125" height="125" patternUnits="userSpaceOnUse">
+                <rect width="125" height="125" fill="url(#minorGrid)"/>
+                <path d="M125 0H0V125" class="major-grid-line" fill="none"/>
+              </pattern>
+            </defs>
+            <rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#majorGrid)" class="grid-background"/>
+            <g id="wireLayer"></g>
+            <g id="componentLayer"></g>
+            <g id="previewLayer"></g>
+          </svg>
+          <div id="emptyHint" class="empty-hint">
+            <span class="empty-glyph">⌁</span>
+            <b>Je werkblad is leeg</b>
+            <span>Kies een component in de bibliotheek en plaats het op het raster.</span>
+            <button id="emptyLibraryButton" type="button">Open bibliotheek</button>
+          </div>
+          <div id="wireHint" class="wire-hint" hidden>Kies een tweede aansluitpunt <button id="cancelWire" type="button">Annuleer</button></div>
+          <div id="mobileInspectorBackdrop" class="mobile-backdrop" hidden></div>
+        </div>
+        <footer class="statusbar">
+          <div class="status-left"><span id="statusLed" class="status-led"></span><span id="statusText">Klaar om te tekenen</span></div>
+          <div class="status-right"><span id="elementCount">0 elementen</span><span class="status-separator">·</span><span id="wireCount">0 verbindingen</span><span class="status-separator">·</span><span id="cursorPosition">x: — · y: —</span></div>
+        </footer>
+      </section>
+
+      <aside class="inspector-panel" id="inspectorPanel" aria-label="Waarden geselecteerd onderdeel" hidden>
+        <div class="inspector-head">
+          <div><span class="eyebrow">EIGENSCHAPPEN</span><h2>Values</h2></div>
+          <button id="closeInspector" class="close-button" type="button" aria-label="Eigenschappen sluiten">×</button>
+        </div>
+        <div id="inspectorContent" class="inspector-content"></div>
+      </aside>
+    </main>
+
+    <div id="projectMenu" class="project-menu" hidden>
+      <div class="menu-brand"><span class="brand-mark">TS</span><div><b>TSmartLabs</b><small>Elektrotechnische tekensimulator</small></div></div>
+      <div class="menu-project"><span id="menuProjectName">Nieuw schema</span><small><span id="menuElementCount">0</span> elementen op dit werkblad</small></div>
+      <button type="button" data-menu-action="workspace"><span>⌂</span>Werkruimte</button>
+      <button type="button" data-menu-action="new"><span>＋</span>Nieuw project</button>
+      <button type="button" data-menu-action="open"><span>▣</span>Open project…</button>
+      <button type="button" data-menu-action="save"><span>▣</span>Opslaan</button>
+      <button type="button" data-menu-action="saveAs"><span>⇩</span>Opslaan als…</button>
+      <hr>
+      <button type="button" data-menu-action="settings"><span>⚙</span>Instellingen</button>
+      <button type="button" data-menu-action="help"><span>ⓘ</span>Over de simulator</button>
+      <a href="index.html" class="menu-back"><span>←</span>Terug naar dashboard</a>
+    </div>
+
+    <div id="moreMenu" class="more-menu" hidden>
+      <button type="button" data-more-action="duplicate">Dupliceer selectie <kbd>Ctrl+D</kbd></button>
+      <button type="button" data-more-action="delete">Verwijder selectie <kbd>Delete</kbd></button>
+      <button type="button" data-more-action="rotate">Draai 90° <kbd>R</kbd></button>
+      <button type="button" data-more-action="exportSvg">Exporteer SVG</button>
+      <button type="button" data-more-action="print">Afdrukken / PDF</button>
+      <button type="button" data-more-action="clear">Werkblad leegmaken…</button>
+    </div>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-title"><div><span class="eyebrow">PREFERENCES</span><h2>Instellingen</h2></div><button class="close-button" value="cancel" aria-label="Sluiten">×</button></div>
+        <label class="setting-row"><span><b>Raster tonen</b><small>Helpt bij het uitlijnen van onderdelen.</small></span><input id="gridToggle" type="checkbox" checked></label>
+        <label class="setting-row"><span><b>Rastervastheid</b><small>Nieuwe onderdelen en draden volgen het raster.</small></span><input id="snapToggle" type="checkbox" checked></label>
+        <label class="setting-row"><span><b>Donkere werkruimte</b><small>Simurelay-geïnspireerde donkere tekenstijl.</small></span><input id="darkToggle" type="checkbox" checked></label>
+        <div class="dialog-actions"><button class="primary-button" value="cancel">Gereed</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="helpDialog" class="settings-dialog">
+      <form method="dialog" class="dialog-card help-card">
+        <div class="dialog-title"><div><span class="eyebrow">MODULE 25</span><h2>Zo gebruik je het werkblad</h2></div><button class="close-button" value="cancel" aria-label="Sluiten">×</button></div>
+        <div class="help-grid">
+          <article><b>01 · Component kiezen</b><p>Open de bibliotheek, kies een categorie en selecteer een symbool. Klik op het raster om het te plaatsen.</p></article>
+          <article><b>02 · Bedraden</b><p>Klik op een vierkant aansluitpunt en daarna op het tweede punt. Klik op leeg raster om een onafgewerkte draad te annuleren.</p></article>
+          <article><b>03 · Values aanpassen</b><p>Selecteer een onderdeel om de tag, opmerking, relaisgroep of timerwaarde te wijzigen. Gebruik R of de draaiknop om te roteren.</p></article>
+          <article><b>04 · Simuleren</b><p>Druk op START. Bedien drukknoppen en schakelaars op het schema. Met STOP keer je terug naar de tekenmodus.</p></article>
+          <article><b>05 · Projectbeheer</b><p>Projecten worden lokaal bewaard. Via MENU kun je een JSON-project openen of downloaden.</p></article>
+          <article><b>06 · Veiligheid</b><p>Dit is een onderwijsmodel. Het vervangt geen echt aansluitschema, beveiligingsberekening of bevoegd toezicht.</p></article>
+        </div>
+        <div class="dialog-actions"><button class="primary-button" value="cancel">Begrepen</button></div>
+      </form>
+    </dialog>
+
+    <input id="openFileInput" type="file" accept=".json,.sim,application/json" hidden>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script defer src="tekensimulator.js?v=m25-sim-v5"></script>
+</body>
+</html>

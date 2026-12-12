@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b231e">
+  <meta name="description" content="Module 19 — LPD 36: apparatuur voor hernieuwbare energie herkennen, schema’s lezen, simuleren en aansluitingen veilig voorbereiden.">
+  <title>Module 19 · Hernieuwbare energie | TSmartLabs</title>
+  <link rel="preload" href="lesson.css?v=lpd36-m19-v1" as="style">
+  <link rel="stylesheet" href="lesson.css?v=lpd36-m19-v1">
+  <link rel="stylesheet" href="hernieuwbaar.css?v=m19-full-v3">
+</head>
+<body>
+  <svg class="m19-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="m19-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="m19-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="m19-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="m19-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="m19-book" viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></symbol>
+  </svg>
+
+  <div class="shell m19-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Module navigatie">
+      <a class="brand" href="index.html" aria-label="Terug naar TSmartLabs">
+        <img src="assets/logo.png" alt="TSM-logo">
+        <span>TSmartLabs.<small>BY TSM</small></span>
+      </a>
+      <a href="index.html" class="back"><span>←</span> Terug naar dashboard</a>
+      <div class="side-label">MODULE 19 <span>LPD 36</span></div>
+      <div class="side-heading">De slimme<br>energiewoning<span>.</span></div>
+      <div class="side-progress">
+        <div><span>JOUW VOORTGANG</span><b id="sideCount">0 / 9</b></div>
+        <div class="progress-bar"><i id="sideBar"></i></div>
+      </div>
+      <nav id="lessonNav" aria-label="Hoofdstukken van Module 19"></nav>
+      <div class="side-footer">
+        <div class="footer-icon"><svg><use href="#m19-bolt"/></svg></div>
+        <div><b>Van bron naar woning.</b><span>Veilig leren door te doen.</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu" id="menuBtn" type="button" aria-label="Menu openen" aria-expanded="false"><svg><use href="#m19-menu"/></svg></button>
+        <div class="bread"><a href="index.html">MIJN MODULES</a><span>/</span><b id="breadcrumb">HERNIEUWBARE ENERGIE</b></div>
+        <div class="topright"><span class="dot"></span>5DE SECUNDAIR <span class="topsep">|</span> ELEKTRISCHE INSTALLATIES</div>
+      </header>
+
+      <div class="lesson-wrap">
+        <div class="lesson-top">
+          <div>
+            <div class="eyebrow"><span></span> MODULE 19 / LEERPLANDOEL 36</div>
+            <h1>Hernieuwbare energie<span>.</span></h1>
+            <p>Apparatuur herkennen, principeschema’s lezen en aansluitingen veilig voorbereiden.</p>
+          </div>
+          <div class="lesson-badge">LPD 36 <span>·</span> PRAKTIJKGERICHT</div>
+        </div>
+
+        <div class="m19-module-progress" aria-live="polite">
+          <div class="m19-progress-copy"><span id="chapterEyebrow">HOOFDSTUK 01 / 09</span><b id="chapterProgressText">0 van 8 stappen afgerond</b></div>
+          <div class="m19-progress-track"><i id="chapterProgressBar"></i></div>
+          <div class="m19-step-track" id="stepTrack" aria-label="Voortgang binnen dit hoofdstuk"></div>
+        </div>
+
+        <div class="lesson-layout">
+          <div class="content">
+            <div id="lessonContent"></div>
+            <div class="lesson-bottom">
+              <button id="previous" class="btn secondary" type="button">← Vorige</button>
+              <button id="next" class="btn primary" type="button">Volgende stap <svg><use href="#m19-arrow"/></svg></button>
+            </div>
+          </div>
+
+          <aside class="right" aria-label="Hulp en voortgang">
+            <div class="right-card">
+              <div class="right-head">JOUW LEERPAD <span id="rightChapterIndex">01</span></div>
+              <div class="right-title" id="rightChapterTitle">De slimme energiewoning</div>
+              <p id="rightChapterDescription">Verken de energieketen en ontdek de rol van elk toestel.</p>
+              <div class="right-progress"><b id="rightCount">0%</b><span>VAN DE HOOFDSTUKKEN<br>AFGEROND</span></div>
+              <div class="progress-bar light"><i id="rightBar"></i></div>
+            </div>
+            <div class="need-help">
+              <div class="help-icon">?</div>
+              <div><b>Veilig leren</b><p>Een simulatie is geen toestemming om aan een echte installatie te werken.</p></div>
+            </div>
+            <div class="right-source">
+              <span>ONTHOUD</span>
+              <div class="m19-quick-rule"><b>kW</b><small>vermogen op een moment</small></div>
+              <div class="m19-quick-rule"><b>kWh</b><small>energie over een tijdsduur</small></div>
+              <p>Gebruik bij echte apparatuur altijd de juiste handleiding, het actuele AREI en de bevoegde netbeheerder.</p>
+              <a href="https://economie.fgov.be/nl/publicaties/algemeen-reglement-op-de" target="_blank" rel="noopener">AREI · FOD Economie ↗</a>
+            </div>
+          </aside>
+        </div>
+
+        <footer>TSmartLabs <span>●</span> LEREN DOOR TE DOEN <a href="index.html">NAAR DASHBOARD ↑</a></footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="m19Toast" class="m19-toast" role="status" aria-live="polite"></div>
+  <script defer src="assets/vendor/three.min.js?v=m19-full-v2"></script>
+  <script defer src="hernieuwbaar-woning.js?v=m19-full-v2"></script>
+  <script defer src="hernieuwbaar-course.js?v=m19-full-v2"></script>
+  <script defer src="hernieuwbaar.js?v=m19-full-v2"></script>
+</body>
+</html>
